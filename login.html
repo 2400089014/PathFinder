@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pathfinder Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #ffffff;
+      color: #2c3e50;
+      overflow-x: hidden;
+    }
+
+    /* Animations */
+    @keyframes fadeSlideDown {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zoomIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      border-bottom: 1px solid #eee;
+      animation: fadeSlideDown 1s ease forwards;
+    }
+    header img {
+      height: 48px;
+      width: auto;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+    header img:hover { transform: scale(1.1); }
+    .logo-text { margin-left: 0.6rem; }
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: #2c3e50;
+    }
+    .tagline { font-size: 0.85rem; color: #7f8c8d; }
+    .info-header {
+      text-align: right;
+      font-size: 0.85rem;
+      color: #7f8c8d;
+    }
+
+    /* LOGIN CONTAINER */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 4rem 2rem;
+    }
+    .login-card {
+      background: #fff;
+      padding: 2.5rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      max-width: 420px;
+      width: 100%;
+      animation: fadeSlideUp 1.2s ease forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .login-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    }
+    .login-card h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: #2c3e50;
+      animation: fadeSlideUp 1s ease forwards;
+    }
+    .login-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+      animation: fadeSlideUp 1s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    /* FORM INPUTS */
+    .form-group {
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease forwards;
+    }
+    .form-group:nth-child(1) { animation-delay: 0.4s; }
+    .form-group:nth-child(2) { animation-delay: 0.6s; }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    input[type="email"]:focus, input[type="password"]:focus {
+      border-color: #f39c12;
+      box-shadow: 0 0 8px rgba(243,156,18,0.4);
+      transform: scale(1.02);
+    }
+
+    /* BUTTON */
+    .btn {
+      background: #f39c12;
+      color: #fff;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      opacity: 0;
+      animation: zoomIn 1s ease forwards;
+      animation-delay: 0.8s;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      background: #d9820f;
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* LINKS */
+    .extra-links {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease forwards;
+      animation-delay: 1s;
+    }
+    .extra-links a {
+      color: #f39c12;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .extra-links a:hover {
+      text-decoration: underline;
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+      }
+      .login-container { padding: 2rem 1rem; }
+      .login-card { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div style="display: flex; align-items: center;">
+      <img src="https://clubministries.org/wp-content/uploads/Pathfinder_Logo_Angled_NAD_Large.png" alt="Pathfinder Logo">
+      <div class="logo-text">
+        <div class="logo">PATHFINDER</div>
+        <div class="tagline">Find The Right Path | Shape Your Future.</div>
+      </div>
+    </div>
+    <div class="info-header">
+      <span><i>Sana</i> | Director</span><br>
+      <span>+91 79899 36348</span>
+    </div>
+  </header>
+
+  <!-- LOGIN CARD -->
+  <section class="login-container">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+      <p>Sign in to continue your journey with Pathfinder.</p>
+
+      <!-- ✅ Updated form to work with PHP -->
+      <form id="loginForm" action="http://localhost:3000/login" method="POST">
+  <div class="form-group">
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+  </div>
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+  </div>
+  <button type="submit" class="btn">Sign In</button>
+</form>
+
+
+      <div class="extra-links">
+        <p><a href="#">Forgot Password?</a></p>
+        <p>Don’t have an account? <a href="Signup.html">Sign Up</a></p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

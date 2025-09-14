@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pathfinder - Find The Right Path</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap">
+<style>
+body {
+margin: 0;
+font-family: 'Montserrat', Arial, sans-serif;
+background: #ffffff;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeSlideDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            background-color: #ffffff;
+            border-bottom: 1px solid #eee;
+            animation: fadeSlideDown 1s ease forwards;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: #2c3e50;
+        }
+        .tagline {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #7f8c8d;
+        }
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        nav a:hover {
+            color: #f39c12;
+            transform: translateY(-2px);
+        }
+        .info-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+	    height: 2px;
+	    width: 2px;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 2rem 4rem;
+            min-height: 75vh;
+            background: #ffffff;
+        }
+        .hero-text {
+            margin-top: 6rem;
+            animation: fadeSlideUp 1.2s ease forwards;
+        }
+        .hero-text p:first-child {
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #f39c12;
+        }
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0.5rem 0 1rem 0;
+        }
+        .hero-text p {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+        .buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-primary,
+        .btn-secondary {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: #f39c12;
+            color: #fff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #d9820f;
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background: #fff;
+            color: #f39c12;
+            border: 2px solid #f39c12;
+        }
+        .btn-secondary:hover {
+            background: #f39c12;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* HERO IMAGE */
+        .hero-image {
+            position: relative;
+            width: 420px;
+            height: 520px;
+            animation: zoomIn 1.3s ease forwards;
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+        .hero-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+            .hero-image {
+                width: 100%;
+                max-width: 380px;
+                margin-top: 2rem;
+            }
+            .info-header {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <img src="https://clubministries.org/wp-content/uploads/Pathfinder_Logo_Angled_NAD_Large.png" 
+                 alt="Pathfinder Logo" 
+                 style="height: 40px; width: 48px; border-radius: 6px;">
+            <div>
+                <span class="logo">PATHFINDER</span><br>
+                <span class="tagline">Find The Right Path | Shape Your Future.</span>
+            </div>
+        </div>
+        <div class="info-header">
+            
+	<img src="https://cdn-icons-png.freepik.com/512/13126/13126995.png" style="height:50px; margin-top:-28px">
+<a href="Loginpage.html	" style="color:#ECAF20">Login</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-text">
+            <p>WELCOME TO PATHFINDER</p>
+            <h1>Best Online Education <br>Path Finder</h1>
+            <div class="buttons">
+               <button class="btn-primary" onclick="window.location.href='file:///K:/Hackathon/Codeblooded/Login_or_signup/Loginpage.html';">
+  GET STARTED NOW!
+</button>
+
+
+               <button class="btn-secondary" onclick="window.location.href='learn-more.html'">LEARN MORE</button>
+
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/043/346/718/small_2x/business-decisions-businessman-with-question-mark-confused-many-roads-vector.jpg" alt="Person holding books">
+        </div>
+    </section>
+</body>
+</html>

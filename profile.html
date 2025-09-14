@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pathfinder - User Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #f39c12;
+            --background-color: #f7f7f7;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --secondary-color: #e0e0e0;
+        }
+        body {
+            margin: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            background-color: var(--card-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: black;
+        }
+        .tagline {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+        .user-info {
+            text-align: right;
+            font-size: 14px;
+            color: #555;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: var(--card-color);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table th, table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--secondary-color);
+            text-align: left;
+            font-size: 14px;
+        }
+        table th {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        table tr:hover {
+            background-color: #f9f9f9;
+        }
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #e68a00;
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .user-info {
+                text-align: left;
+                margin-top: 10px;
+            }
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <div class="logo">PATHFINDER</div>
+            <div class="tagline">Find The Right Path | Shape Your Future.</div>
+        </div>
+        <div class="user-info">
+            Sana | Director<br>
+            +91 79899 36348
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>User Profile</h2>
+        <table id="profileTable">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by script -->
+            </tbody>
+        </table>
+        <div class="button-container">
+            <button class="btn-primary" onclick="window.location.href='result.html'">Next</button>
+
+        </div>
+    </div>
+
+    <script type="module">
+        console.log("Profile script loaded.");
+
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/user-profile');
+                const data = await response.json();
+
+                const tbody = document.querySelector('#profileTable tbody');
+                tbody.innerHTML = '';
+
+                for (const key in data) {
+                    const row = document.createElement('tr');
+                    const cellKey = document.createElement('td');
+                    const cellValue = document.createElement('td');
+
+                    cellKey.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+                    cellValue.textContent = data[key] || 'Not available';
+
+                    row.append(cellKey, cellValue);
+                    tbody.appendChild(row);
+                }
+            } catch (error) {
+                console.error("Error loading profile:", error);
+                const tbody = document.querySelector('#profileTable tbody');
+                tbody.innerHTML = '<tr><td colspan="2">Error loading profile information.</td></tr>';
+            }
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

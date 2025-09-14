@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diploma in Engineering - Pathfinder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      transition: background-color 0.3s ease;
+    }
+    .header {
+      text-align: center;
+      background-color: #fff;
+      padding: 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      animation: fadeIn 1s ease-out forwards;
+    }
+    .header h1 {
+      color: #F39C12;
+      margin: 0;
+      font-size: 2.5em;
+    }
+    .section {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transform: translateY(20px);
+      opacity: 0;
+      animation: slideUp 1s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+    .section:nth-child(2) { animation-delay: 0.4s; }
+    .section:nth-child(3) { animation-delay: 0.5s; }
+    .section:nth-child(4) { animation-delay: 0.6s; }
+    .section h2 {
+      color: #444;
+      border-bottom: 2px solid #F39C12;
+      padding-bottom: 5px;
+    }
+    ul {
+      padding-left: 20px;
+      color: #555;
+      line-height: 1.6;
+    }
+    ul li {
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px 15px;
+      text-align: left;
+    }
+    th {
+      background-color: #F39C12;
+      color: #fff;
+      transition: background-color 0.3s ease;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .header h1 {
+        font-size: 2em;
+      }
+      .section {
+        padding: 15px;
+      }
+      th, td {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Diploma in Engineering</h1>
+  </div>
+
+  <div class="section">
+    <h2>Branches</h2>
+    <ul>
+      <li>Mechanical Engineering
+        <ul>
+          <li>Thermal Engineering</li>
+          <li>Manufacturing Technology</li>
+          <li>Automobile Engineering</li>
+          <li>Robotics and Automation</li>
+        </ul>
+      </li>
+      <li>Electrical Engineering
+        <ul>
+          <li>Power Systems</li>
+          <li>Control Systems</li>
+          <li>Electrical Machines</li>
+          <li>Power Electronics</li>
+        </ul>
+      </li>
+      <li>Civil Engineering
+        <ul>
+          <li>Structural Engineering</li>
+          <li>Environmental Engineering</li>
+          <li>Transportation Engineering</li>
+          <li>Water Resources Engineering</li>
+        </ul>
+      </li>
+      <li>Computer Engineering
+        <ul>
+          <li>Software Engineering</li>
+          <li>Hardware and Networking</li>
+          <li>Artificial Intelligence</li>
+          <li>Cyber Security</li>
+        </ul>
+      </li>
+      <li>Electronics and Communication Engineering
+        <ul>
+          <li>Embedded Systems</li>
+          <li>VLSI Design</li>
+          <li>Communication Systems</li>
+          <li>Signal Processing</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Top 4 Colleges in India</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>College</th>
+          <th>Streams Offered</th>
+          <th>Course Fee (Approx)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://jmi.ac.in/">Jamia Millia Islamia</a></td>
+          <td>Mechanical, Civil, Electrical, Computer Science</td>
+          <td>₹80,000/year</td>
+        </tr>
+        <tr>
+          <td><a href="https://iimc.gov.in/">Indian Institute of Mass Communication</a></td>
+          <td>Electrical, Civil, Mechanical, Computer Science</td>
+          <td>₹74,600/year</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.lpu.in/">Lovely Professional University</a></td>
+          <td>Mechanical, Civil, Electrical, Computer Science</td>
+          <td>₹44,700/year</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.galgotiasuniversity.edu.in/">Galgotias University</a></td>
+          <td>Electrical, Civil, Mechanical, Computer Science</td>
+          <td>₹75,000/year</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Top 4 Colleges in Andhra Pradesh</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>College</th>
+          <th>Streams Offered</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://collegedunia.com/college/60569-andhra-polytechnic-college-apc-kakinada">Andhra Polytechnic College</a></td>
+          <td>Mechanical, Civil, Electrical, Computer Science</td>
+          <td>Ranked 1st in Engineering (NIRF 2024)</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.acoe.edu.in/">Aditya College of Engineering</a></td>
+          <td>Various Diploma Programs</td>
+          <td>Well-reputed in North India</td>
+        </tr>
+        <tr>
+          <td><a href="https://aanm-vvrsrpolytechnic.ac.in/">A. A. N. M. & V. V. R. S. R. Polytechnic</a></td>
+          <td>Mechanical, Civil, Electrical, Computer Science</td>
+          <td>Top state university in Telangana & AP region</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.diet.ac.in/aboutus.html">Dhanekula Institute of Engineering and Technology</a></td>
+          <td>Mechanical, Civil, Electrical, Electronics</td>
+          <td>One of the oldest and prestigious institutes in Maharashtra</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

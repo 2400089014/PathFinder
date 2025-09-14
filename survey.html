@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pathfinder - Career Guidance Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 15px 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+    }
+    .title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #333;
+    }
+    .tagline {
+      font-size: 12px;
+      color: #777;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 12px;
+      color: #555;
+    }
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 40px 30px;
+    }
+    .progress-bar {
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 8px;
+      margin-bottom: 25px;
+    }
+    .progress {
+      background-color: #F39C12;
+      width: 10%;
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+    h2, .title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .result-main {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2em;
+      font-weight: 700;
+      color: #F39C12;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .result-detail {
+      font-size: 1.1em;
+      color: #333;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .options {
+      margin-bottom: 20px;
+    }
+    .options label {
+      display: block;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease, border-color 0.3s ease;
+      font-size: 14px;
+    }
+    .options input[type='radio'] {
+      margin-right: 10px;
+      transform: scale(1.2);
+      vertical-align: middle;
+    }
+    .options label:hover, .options input[type='radio']:focus + label {
+      background: #fff3e0;
+      border-color: #F39C12;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .btn-back {
+      background-color: #e0e0e0;
+      color: #555;
+    }
+    .btn-next {
+      background-color: #F39C12;
+      color: #fff;
+    }
+    .btn-back:hover {
+      background-color: #d5d5d5;
+    }
+    .btn-next:hover {
+      background-color: #e68a00;
+    }
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    .page.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <img src="https://clubministries.org/wp-content/uploads/Pathfinder_Logo_Angled_NAD_Large.png" alt="Pathfinder Logo" class="logo">
+      <div>
+        <div class="title">PATHFINDER</div>
+        <div class="tagline">Find The Right Path | Shape Your Future.</div>
+      </div>
+    </div>
+    <div class="header-right">
+      Sana | Director<br>
+      +91 79899 36348
+    </div>
+  </div>
+  <div class="container">
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+    <!-- Question pages here -->
+    <div class="page active" id="page1">
+      <h2>Board Type?</h2>
+      <p>Select the SSC Board you studied in.</p>
+      <div class="options">
+        <label for="board-state"><input type="radio" id="board-state" name="board" value="state"> State (SSC)</label>
+        <label for="board-cbse"><input type="radio" id="board-cbse" name="board" value="cbse"> CBSE</label>
+        <label for="board-icse"><input type="radio" id="board-icse" name="board" value="icse"> ICSE / CISCE</label>
+        <label for="board-open"><input type="radio" id="board-open" name="board" value="open"> Open School</label>
+        <label for="board-other"><input type="radio" id="board-other" name="board" value="other"> Other</label>
+      </div>
+    </div>
+    <div class="page" id="page2">
+      <h2>Preferred Stream?</h2>
+      <p>Which academic stream are you interested in for your higher education?</p>
+      <div class="options">
+        <label for="stream-science"><input type="radio" id="stream-science" name="stream" value="science"> Science</label>
+        <label for="stream-commerce"><input type="radio" id="stream-commerce" name="stream" value="commerce"> Commerce</label>
+        <label for="stream-arts"><input type="radio" id="stream-arts" name="stream" value="arts"> Arts</label>
+        <label for="stream-other"><input type="radio" id="stream-other" name="stream" value="other"> Not sure/Other</label>
+      </div>
+    </div>
+    <div class="page" id="page3">
+      <h2>Career Goal?</h2>
+      <p>What is your primary career goal?</p>
+      <div class="options">
+        <label for="goal-engineering"><input type="radio" id="goal-engineering" name="goal" value="engineering"> Engineering (IIT, IIIT, Diploma, B.Tech)</label>
+        <label for="goal-medical"><input type="radio" id="goal-medical" name="goal" value="medical"> Medical (Intermediate BiPC)</label>
+        <label for="goal-business"><input type="radio" id="goal-business" name="goal" value="business"> Business/Commerce (CA, B.Com, etc.)</label>
+        <label for="goal-arts"><input type="radio" id="goal-arts" name="goal" value="arts"> Arts/Creative</label>
+        <label for="goal-other"><input type="radio" id="goal-other" name="goal" value="other"> Other/Undecided</label>
+      </div>
+    </div>
+    <div class="page" id="page4">
+      <h2>Preferred Location</h2>
+      <p>Where would you prefer to study?</p>
+      <div class="options">
+        <label for="location-local"><input type="radio" id="location-local" name="location" value="local"> Local City</label>
+        <label for="location-state"><input type="radio" id="location-state" name="location" value="state"> Within State</label>
+        <label for="location-india"><input type="radio" id="location-india" name="location" value="india"> Anywhere in India</label>
+        <label for="location-abroad"><input type="radio" id="location-abroad" name="location" value="abroad"> Abroad</label>
+      </div>
+    </div>
+    <div class="page" id="page5">
+      <h2>Study Mode?</h2>
+      <p>Do you prefer regular in-person classes or online/distance courses?</p>
+      <div class="options">
+        <label for="mode-regular"><input type="radio" id="mode-regular" name="mode" value="regular"> Regular/In-Person</label>
+        <label for="mode-online"><input type="radio" id="mode-online" name="mode" value="online"> Online/Distance</label>
+        <label for="mode-hybrid"><input type="radio" id="mode-hybrid" name="mode" value="hybrid"> Hybrid/Mixed</label>
+      </div>
+    </div>
+    <div class="page" id="page6">
+      <h2>Family Finance?</h2>
+      <p>Select your family's finance readiness for your education.</p>
+      <div class="options">
+        <label for="finance-high"><input type="radio" id="finance-high" name="finance" value="high"> Comfortable</label>
+        <label for="finance-medium"><input type="radio" id="finance-medium" name="finance" value="medium"> Moderate</label>
+        <label for="finance-low"><input type="radio" id="finance-low" name="finance" value="low"> Limited</label>
+      </div>
+    </div>
+    <div class="page" id="page7">
+      <h2>Personality Type?</h2>
+      <p>How do you describe your personality?</p>
+      <div class="options">
+        <label for="personality-extrovert"><input type="radio" id="personality-extrovert" name="personality" value="extrovert"> Extrovert</label>
+        <label for="personality-introvert"><input type="radio" id="personality-introvert" name="personality" value="introvert"> Introvert</label>
+        <label for="personality-ambivert"><input type="radio" id="personality-ambivert" name="personality" value="ambivert"> Ambivert</label>
+      </div>
+    </div>
+    <div class="page" id="page8">
+      <h2>Major Hobby?</h2>
+      <p>Which hobby do you spend most time on?</p>
+      <div class="options">
+        <label for="hobby-sports"><input type="radio" id="hobby-sports" name="hobby" value="sports"> Sports</label>
+        <label for="hobby-music"><input type="radio" id="hobby-music" name="hobby" value="music"> Music</label>
+        <label for="hobby-reading"><input type="radio" id="hobby-reading" name="hobby" value="reading"> Reading</label>
+        <label for="hobby-art"><input type="radio" id="hobby-art" name="hobby" value="art"> Drawing/Painting</label>
+        <label for="hobby-other"><input type="radio" id="hobby-other" name="hobby" value="other"> Other</label>
+      </div>
+    </div>
+    <div class="page" id="page9">
+      <h2>Personal Strength?</h2>
+      <p>Which is your strongest skill?</p>
+      <div class="options">
+        <label for="strength-leadership"><input type="radio" id="strength-leadership" name="strength" value="leadership"> Leadership</label>
+        <label for="strength-teamwork"><input type="radio" id="strength-teamwork" name="strength" value="teamwork"> Teamwork</label>
+        <label for="strength-communication"><input type="radio" id="strength-communication" name="strength" value="communication"> Communication</label>
+        <label for="strength-creativity"><input type="radio" id="strength-creativity" name="strength" value="creativity"> Creativity</label>
+        <label for="strength-other"><input type="radio" id="strength-other" name="strength" value="other"> Other</label>
+      </div>
+    </div>
+    <div class="page" id="page10">
+      <h2>Main Challenge?</h2>
+      <p>What challenge do you face most regularly?</p>
+      <div class="options">
+        <label for="challenge-time"><input type="radio" id="challenge-time" name="challenge" value="time-management"> Time Management</label>
+        <label for="challenge-focus"><input type="radio" id="challenge-focus" name="challenge" value="focus"> Staying Focused</label>
+        <label for="challenge-communication"><input type="radio" id="challenge-communication" name="challenge" value="communication"> Expressing Ideas</label>
+        <label for="challenge-other"><input type="radio" id="challenge-other" name="challenge" value="other"> Other</label>
+      </div>
+    </div>
+    <div class="page" id="resultPage">
+      <h2 style="text-align:center;">Your Career Guidance Result</h2>
+      <div id="resultMain" class="result-main">Loading...</div>
+      <div id="resultDetail" class="result-detail"></div>
+    </div>
+    <!-- Navigation Buttons -->
+    <div class="buttons">
+      <button class="btn btn-back" id="backBtn" aria-label="Go Back" disabled>Back</button>
+      <button class="btn btn-next" id="nextBtn" aria-label="Go Next">Next</button>
+    </div>
+  </div>
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const nextBtn = document.getElementById("nextBtn");
+    const backBtn = document.getElementById("backBtn");
+    const progress = document.getElementById("progress");
+    const resultMain = document.getElementById("resultMain");
+    const resultDetail = document.getElementById("resultDetail");
+    let current = 0;
+    let answers = {
+      board: "",
+      stream: "",
+      goal: "",
+      location: "",
+      mode: "",
+      finance: "",
+      personality: "",
+      hobby: "",
+      strength: "",
+      challenge: ""
+    };
+
+    function showPage(index) {
+      pages.forEach((page, i) => {
+        page.classList.toggle("active", i === index);
+      });
+      backBtn.disabled = index === 0;
+      nextBtn.textContent = index === pages.length - 1 ? "Learn More" : "Next";
+      progress.style.width = ((index + 1) / pages.length) * 100 + "%";
+      if (index === pages.length - 1) {
+        calculateResult();
+      }
+    }
+
+    function collectAnswers() {
+      const page = pages[current];
+      const inputs = page.querySelectorAll("input[type='radio']");
+      inputs.forEach(input => {
+        if (input.checked) {
+          answers[input.name] = input.value;
+        }
+      });
+    }
+
+    function calculateResult() {
+      let mainText = "";
+      let details = "";
+      if (answers.goal === "engineering") {
+        if (answers.stream === "science") {
+          if (answers.board === "cbse" || answers.board === "state" || answers.board === "icse") {
+            if (answers.finance === "high") {
+              mainText = "INTERMEDIATE MPC → IIT/IIIT/B.Tech";
+              details = "Recommended to join a junior college for Intermediate (MPC). Prepare for JEE/NEET and aim for IITs, NITs, IIITs for B.Tech. Suitable branches: Computer Science, Electronics, Mechanical, Civil.";
+            } else if (answers.finance === "medium") {
+              mainText = "Diploma (Polytechnic) → B.Tech";
+              details = "Opt for Diploma in Engineering with branches like Electronics, Mechanical, Civil. You can enter B.Tech through lateral entry after diploma.";
+            } else {
+              mainText = "Diploma (State Govt.)";
+              details = "Join State Government Polytechnic College for Diploma in branches like Electronics & Communication, Mechanical, Civil.";
+            }
+          }
+        } else if (answers.stream === "other") {
+          mainText = "Explore Inter or Diploma options";
+          details = "Choose Intermediate (MPC) or Polytechnic Diploma; pick your branch after counselling.";
+        }
+      } else if (answers.goal === "medical") {
+        mainText = "INTERMEDIATE BiPC → Medicine";
+        details = "Take Inter BiPC at a junior college. Later choose MBBS, BDS, Pharmacy, Agriculture, etc.";
+      } else if (answers.goal === "business") {
+        mainText = "INTERMEDIATE MEC/CEC → Commerce";
+        details = "Go for Intermediate MEC or CEC, then pursue B.Com, CA, CS, BBA, depending on your interest.";
+      } else if (answers.goal === "arts") {
+        mainText = "INTERMEDIATE HEC → Arts & Design";
+        details = "Intermediate HEC is best for Arts/Design. Then try BA, Fine Arts, BFA, related creative fields.";
+      } else {
+        mainText = "Explore Multiple Fields";
+        details = "You have a flexible profile. Explore streams that match your personality, hobbies, and finances.";
+      }
+      resultMain.textContent = mainText;
+      resultDetail.textContent = details;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      collectAnswers();
+      if (current < pages.length - 1) {
+        current++;
+        showPage(current);
+      } else {
+        calculateResult();
+        localStorage.setItem('surveyData', JSON.stringify(answers));
+        window.open('cos.html', '_blank');
+      }
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        showPage(current);
+      }
+    });
+
+    showPage(current);
+  </script>
+</body>
+</html>
